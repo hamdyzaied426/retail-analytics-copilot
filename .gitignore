@@ -1,0 +1,91 @@
+# Global .gitignore for the Retail Analytics Copilot project
+
+# -------------------------
+# Python bytecode / cache
+# -------------------------
+__pycache__/
+*.py[cod]
+*$py.class
+
+# -------------------------
+# Virtual environments
+# -------------------------
+.venv/
+venv/
+env/
+ENV/
+env.bak/
+venv.bak/
+
+# -------------------------
+# Environment / secrets
+# -------------------------
+.env
+*.env
+.env.*
+*.pem
+*.key
+
+# -------------------------
+# Build / distribution
+# -------------------------
+build/
+dist/
+eggs/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# -------------------------
+# IDE / editor configs
+# -------------------------
+.vscode/
+.idea/
+*.code-workspace
+
+# OS-specific
+.DS_Store
+Thumbs.db
+
+# -------------------------
+# Tests / coverage
+# -------------------------
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+.tox/
+.nox/
+
+# -------------------------
+# Jupyter / notebooks
+# -------------------------
+.ipynb_checkpoints/
+*.ipynb
+
+# -------------------------
+# Logs / temp files
+# -------------------------
+*.log
+*.tmp
+*.temp
+*.bak
+
+# -------------------------
+# Data artifacts (project-level)
+# Each subfolder has its own .gitignore, this just adds a global safety net.
+# -------------------------
+data/**/*.db
+data/**/*.sqlite
+data/**/*.sqlite3
+data/**/*.parquet
+data/**/*.csv
+data/**/*.tsv
+data/**/*.jsonl
+
+# -------------------------
+# Model / cache directories (if used)
+# -------------------------
+.cache/
+huggingface/
+.models/
