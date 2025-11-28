@@ -43,7 +43,7 @@ def main() -> None:
     parser.add_argument(
         "--model",
         default="phi3.5:3.8b-mini-instruct-q4_K_M",
-        help="Ollama model name (نفس اللي بتستخدمه في run_agent_hybrid.py).",
+        help="Ollama model name ( run_agent_hybrid.py).",
     )
     args = parser.parse_args()
 

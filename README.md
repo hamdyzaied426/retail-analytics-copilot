@@ -38,6 +38,13 @@ All answers are returned in the **exact format** specified per question (via `fo
 
 Implementation lives mainly in `agent/graph_hybrid.py`, using **LangGraph** to orchestrate DSPy modules and tools.
 
+At a high level, the graph is composed of:
+
+- A **Router** that picks `rag` / `sql` / `hybrid`.
+- A **RAG branch** over markdown docs.
+- A **SQL branch** over the Northwind database with a repair loop.
+- A **Synthesizer** that merges evidence into a final typed answer.
+
 ### 2.1 Nodes
 
 The graph is built from the following nodes:
@@ -119,13 +126,12 @@ question ─────▶│   Router    │───────────�
                  │         │
                  └─────────┴───────────────▶ Synthesizer
 ```
+
 ## Graph Overview
 
 Below is a visual overview of the Retail Analytics Copilot graph:
 
 ![Retail Analytics Copilot Graph](agent_graph.jpeg)
-
-
 
 On **SQL error**, the graph loops through **Repair → NL2SQL → Executor → Validator** until either:
 
@@ -290,7 +296,7 @@ The graph uses a **repair loop** around NL2SQL and the executor:
    - Run the repaired SQL.
 4. Repeat until:
    - A valid query executes, or  
-   - The repair budget (e.g. 2 attempts) is exhausted.
+   - the repair budget (e.g. 2 attempts) is exhausted.
 
 This reduces:
 
@@ -305,7 +311,7 @@ In the **Synthesizer** node, the logic is explicitly defensive:
 - If **SQL error** persists after repair and route is `sql`/`hybrid`:
   - `final_answer = None`
   - `confidence = 0.0`
-  - explanation mentions the SQL error.
+  - `explanation` mentions the SQL error.
 - If route is `sql`/`hybrid`, **no rows** are returned and there is no error:
   - For structured formats (`int`, `float`, `{...}`, `list[...]`), the agent **does not fabricate** a numeric or JSON answer.
   - It returns `final_answer = None` with low confidence, instead of hallucinating.
